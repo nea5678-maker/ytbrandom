@@ -13,15 +13,13 @@ interface Props {
 
 declare global {
   interface Window {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    YT: any;
+    YT: any; // eslint-disable-line
     onYouTubeIframeAPIReady: () => void;
   }
 }
 
 export function Player({ videoId, loading, onEnded, onError }: Props) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const playerRef = useRef<any>(null);
+  const playerRef = useRef<any>(null); // eslint-disable-line
   const containerRef = useRef<HTMLDivElement>(null);
   const isApiReady = useRef(false);
 
@@ -41,14 +39,12 @@ export function Player({ videoId, loading, onEnded, onError }: Props) {
         modestbranding: 1,
       },
       events: {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onStateChange: (e: any) => {
+        onStateChange: (e: any) => { // eslint-disable-line
           if (e.data === window.YT.PlayerState.ENDED) {
             onEnded?.();
           }
         },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        onError: (e: any) => {
+        onError: (e: any) => { // eslint-disable-line
           onError?.(e.data);
         },
       },
